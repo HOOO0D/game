@@ -53,6 +53,10 @@ public class FristPersonCameraController : MonoBehaviour
         HandleRotate();
         // 摄像机位置
         HandlePosition();
+        //处理交互
+        //跳跃和攀爬时不能交互
+        HandlePlayerInteract();
+        
     }
 
     private void HandleCameraState()
@@ -192,4 +196,69 @@ public class FristPersonCameraController : MonoBehaviour
         }
         this.transform.position = position;
     }
+    // 检查容器的 Tag 和 Layer 是否都是 Container
+    private bool CheckContainerTagAndLayer(GameObject interactableObject, GameObject hitObject)
+    {
+        int containerLayer = LayerMask.NameToLayer("Container");
+
+        if (containerLayer == -1)
+        {
+            Debug.LogWarning("项目中还没有创建名为 Container 的 Layer");
+            return false;
+        }
+
+        bool tagFit = interactableObject.CompareTag("Container") || hitObject.CompareTag("Container");
+        bool layerFit = interactableObject.layer == containerLayer || hitObject.layer == containerLayer;
+
+        return tagFit && layerFit;
+    }
+    // 处理玩家交互
+    private void HandlePlayerInteract()
+    {
+        // 没有按下交互键，直接返回
+        if (!Input.GetKeyDown(SimpleTools.String2KeyCode(PlayerData.SettingData.GetKeyCode("Interact"))))
+        {
+            return;
+        }
+
+        if (Camera.main == null)
+        {
+            Debug.LogWarning("没有找到 Main Camera，无法进行交互检测");
+            return;
+        }
+
+        Ray ray = new Ray(Camera.main.transform.position, Camera.main    .transform.forward);
+
+        if (CameraData.Data.DebugInteractRay)
+        {
+            Debug.DrawRay(ray.origin, ray.direction * PlayerData.MovementData.InteractDistance, Color.red, 1f);
+        }
+
+        RaycastHit hit;
+        if (!Physics.Raycast(ray, out hit, PlayerData.MovementData.InteractDistance))
+        {
+            return;
+        }
+
+        // 从命中的 collider 往父物体查找可交互组件
+        InteractableBase interactable = hit.collider.GetComponentInParent<InteractableBase>();
+
+        if (interactable == null)
+        {
+            return;
+        }
+
+        // 如果是容器，额外要求 Tag 和 Layer 都是 Container
+        if (interactable is ContainerInteractable)
+        {
+            if (!CheckContainerTagAndLayer(interactable.gameObject, hit.collider.gameObject))
+            {
+                Debug.LogWarning("该容器没有同时设置 Tag 和 Layer 为 Container，无法交互");
+                return;
+            }
+        }
+
+        interactable.Interact(this.gameObject);
+    }
+
 }

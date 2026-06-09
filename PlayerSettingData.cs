@@ -26,7 +26,9 @@ public class PlayerSettingData
         {"Weapon3", "Alpha3"},
         {"Weapon4", "Alpha4"},
         // 换弹
-        {"ReLoad", "R" }
+        {"ReLoad", "R" },
+        // 交互
+        {"Interact","F" }
     };
     private Dictionary<string, string> currentKeyCodeDictionary = new Dictionary<string, string>();
 

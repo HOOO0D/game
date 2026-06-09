@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 public enum PlayerState
@@ -153,6 +154,14 @@ public class PlayerMovementData
         get { return position; }
         set { position = value; }
     }
+    //交互距离
+    private float interactDistance;
+    public float InteractDistance
+    {
+        get { return interactDistance; }
+        set { interactDistance = value; }
+    }
+    
 
     // 构造函数中给予默认值
     public PlayerMovementData()
@@ -180,5 +189,6 @@ public class PlayerMovementData
         playerState = PlayerState.Idle;
         velocity = Vector3.zero;
         position = Vector3.zero;
+        interactDistance = 2.5f;
     }
 }

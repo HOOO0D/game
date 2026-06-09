@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements.Experimental;
 
 public enum CameraState
 {
@@ -62,6 +63,12 @@ public class CameraData
         }
     }
 
+    private bool debugInteractRay;
+    public bool DebugInteractRay
+    {
+        get { return debugInteractRay; }
+        set { debugInteractRay = value; }
+    }
     private CameraData()
     {
         state = CameraState.SynchronizeWithPlayer;
@@ -70,5 +77,7 @@ public class CameraData
         vaultingCameraHeight = 0.6f;
         maxAngle = 75f;
         minAngle = -75f;
-    }
+        //显示交互射线调试
+        debugInteractRay = false;
+}
 }

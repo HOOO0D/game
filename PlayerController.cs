@@ -63,6 +63,8 @@ public class PlayerController : MonoBehaviour
     //主摄像机
     private Camera mainCamera;
 
+    
+
     //CharacterController的CollisionFlag
     CollisionFlags flags;
 
@@ -127,16 +129,20 @@ public class PlayerController : MonoBehaviour
     {
         //获取上一帧的速度(非攀爬状态下）
         Vector3 velocity = PlayerData.MovementData.Velocity;
+
         //判断攀爬
         HandlePlayerVault();
         HandlePlayerGrab();
+
         if (isVaulting || isGrabbing)
         {
             HandlePlayerState(velocity);
             return;
         }
+
         //旋转与垂直和水平速度计算
         HandlePlayerRotate();
+
         if (isSliding || isSlidingJump)
         {
             HandlePlayerVerticalMoveSpeedSliding(ref velocity);
@@ -154,11 +160,13 @@ public class PlayerController : MonoBehaviour
             HandlePlayerVerticalMoveSpeed(ref velocity);
             HandlePlayerHorizontalMoveSpeed(ref velocity);
         }
+
         //移动
         HandlePlayerMove(velocity);
+
         //CharacterController自身参数的一些改变
-        //例如下蹲之后的碰撞体改变
         HandlePlayerCharacterControllerChange(velocity);
+
         //变更玩家移动状态
         HandlePlayerState(velocity);
     }
@@ -509,6 +517,8 @@ public class PlayerController : MonoBehaviour
             canGrab = false;
         }
     }
+
+
 
     //CharacterController自身参数的一些改变
     private void HandlePlayerCharacterControllerChange(Vector3 velocity)
